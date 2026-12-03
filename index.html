@@ -63,7 +63,17 @@
       align-items: center;
       gap: 1rem;
     }
+const { data, error } = await supabase
+  .storage
+  .from('denuncias')
+  .upload(`fotos/${Date.now()}.jpg`, arquivo);
 
+if (error) {
+  console.error("Erro no upload:", error.message);
+  alert("Não foi possível enviar a fotografia.");
+} else {
+  console.log("Fotografia enviada:", data);
+}
     .brand {
       display: flex;
       align-items: center;
